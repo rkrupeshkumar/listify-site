@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listify · Curated homegrown fashion &amp; lifestyle in Singapore</title>
+<meta name="description" content="Listify curates Singapore's homegrown fashion and lifestyle labels, design stores and boutiques. Run a shop? Send us your details.">
+<meta property="og:title" content="Listify · Curated homegrown Singapore picks">
+<meta property="og:description" content="Homegrown labels, design stores and boutiques worth the trip. Run one? Tell us about it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#C43E2D;--cream:#FAF7F2;--ink:#111;--muted:#6B6560;--line:#E4DED6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  /* header */
+  header{position:sticky;top:0;background:rgba(250,247,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:.02em}
+  .brand .tld{font-weight:500;font-size:.72em;letter-spacing:0;margin-left:1px;color:var(--muted)}
+  .brand img{width:34px;height:34px;image-rendering:pixelated}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border:0;cursor:pointer;font:inherit;font-weight:700;box-shadow:4px 4px 0 var(--red);transition:transform .1s, box-shadow .1s}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--red)}
+  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--red)}
+  .btn.light{background:var(--cream);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+  /* hero */
+  .hero{padding:88px 24px 72px}
+  .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px;margin-bottom:28px}
+  h1{font-size:clamp(40px,7vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.025em;max-width:16ch}
+  .lead{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:40ch;margin:24px 0 36px}
+  .hero-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .hero-row .ig{font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
+  .hero{position:relative}
+  .hero-text{position:relative;z-index:1}
+  .hero-art{position:absolute;top:28px;right:24px;z-index:0;pointer-events:none}
+  .heli{display:block;width:300px;height:auto;overflow:visible}
+  .heli .fly{animation:bob 4s ease-in-out infinite}
+  .heli .ra{animation:spin .24s steps(1) infinite}
+  .heli .rb{animation:spin .24s steps(1) infinite;animation-delay:-.12s}
+  @keyframes bob{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-8px)}}
+  @keyframes spin{0%{opacity:1}50%{opacity:0}}
+  @media (max-width:900px){.heli{width:200px}}
+  @media (max-width:600px){.hero-art{top:12px;right:12px}.heli{width:130px}}
+  @media (prefers-reduced-motion:reduce){.heli .fly,.heli .ra,.heli .rb{animation:none}.heli .rb{opacity:0}}
+  /* sections */
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:16px}
+  .sub{color:var(--muted);font-size:18px;max-width:52ch;margin-bottom:40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:#fff;border:2px solid var(--ink);padding:28px;box-shadow:6px 6px 0 var(--ink)}
+  .card .num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--red);color:#fff;font-weight:800;margin-bottom:16px}
+  .card h3{font-size:20px;font-weight:800;margin-bottom:8px}
+  .card p{color:var(--muted)}
+  /* featured */
+  .featured{background:var(--red);color:#fff;border-top:0}
+  .featured .sub{color:rgba(255,255,255,.9)}
+  .price{display:flex;gap:32px;flex-wrap:wrap;margin-bottom:32px}
+  .price div{border-left:3px solid #fff;padding-left:16px}
+  .price strong{display:block;font-size:34px;font-weight:800;line-height:1.1}
+  .price span{opacity:.9}
+  /* form */
+  .form-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+  @media (max-width:820px){.form-wrap{grid-template-columns:1fr;gap:24px}}
+  form{background:#fff;border:2px solid var(--ink);padding:32px;box-shadow:8px 8px 0 var(--ink)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:560px){.row{grid-template-columns:1fr}form{padding:22px}}
+  label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+  .field{margin-bottom:18px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);border-radius:0;appearance:none}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+  textarea{min-height:110px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--red);outline-offset:0}
+  .hint{font-size:13px;color:var(--muted);margin-top:4px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .status{margin-top:16px;font-weight:600;min-height:1.5em}
+  .status.ok{color:#1F7A3A}
+  .status.err{color:var(--red)}
+  .thanks{display:none;text-align:left}
+  .thanks h3{font-size:24px;font-weight:800;margin-bottom:8px}
+  .side p{color:var(--muted);margin-bottom:16px}
+  .side ul{list-style:none;margin-top:8px}
+  .side li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+  .side li::before{content:"";flex:0 0 12px;height:12px;margin-top:7px;background:var(--red)}
+  /* footer */
+  footer{border-top:2px solid var(--ink);padding:32px 0;font-size:15px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .foot a{font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Listify home"><img src="favicon.svg" alt=""><span>LISTIFY<span class="tld">.com.sg</span></span></a>
+    <a class="btn" href="#join">Add your business</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+   <div class="hero-text">
+    <span class="tag">Hello, Singapore</span>
+    <h1>Singapore's homegrown fashion &amp; lifestyle, curated.</h1>
+    <p class="lead">Homegrown labels, design stores and boutiques worth the trip, picked by people who actually shop here. New finds every week.</p>
+    <div class="hero-row">
+      <a class="btn" href="#join">Run a shop? Tell us about it</a>
+      <a class="ig" href="https://www.instagram.com/listifysg/" target="_blank" rel="noopener">Follow @listifysg</a>
+    </div>
+   </div>
+   <div class="hero-art" aria-hidden="true">
+    <svg class="heli" viewBox="0 0 210 180" role="img" aria-label="Pixel-art helicopter flying the Singapore flag, as in the National Day flypast" xmlns="http://www.w3.org/2000/svg">
+  <g class="fly">
+    <g shape-rendering="crispEdges">
+      <g class="rotor ra"><rect x="20" y="14" width="80" height="4" fill="#111"/><rect x="108" y="14" width="80" height="4" fill="#111"/></g>
+      <g class="rotor rb"><rect x="44" y="14" width="32" height="4" fill="#111"/><rect x="132" y="14" width="32" height="4" fill="#111"/></g>
+      <rect x="56" y="18" width="8" height="4" fill="#111"/><rect x="144" y="18" width="8" height="4" fill="#111"/>
+      <rect x="52" y="22" width="16" height="4" fill="#111"/><rect x="140" y="22" width="16" height="4" fill="#111"/><rect x="44" y="26" width="8" height="4" fill="#111"/><rect x="52" y="26" width="16" height="4" fill="#5E6B55"/><rect x="68" y="26" width="72" height="4" fill="#111"/><rect x="140" y="26" width="16" height="4" fill="#5E6B55"/><rect x="156" y="26" width="4" height="4" fill="#111"/><rect x="36" y="30" width="8" height="4" fill="#111"/><rect x="44" y="30" width="112" height="4" fill="#7C8A71"/><rect x="156" y="30" width="4" height="4" fill="#5E6B55"/><rect x="160" y="30" width="4" height="4" fill="#111"/><rect x="32" y="34" width="4" height="4" fill="#111"/><rect x="36" y="34" width="4" height="4" fill="#5E6B55"/><rect x="40" y="34" width="8" height="4" fill="#9CD3EE"/><rect x="48" y="34" width="4" height="4" fill="#5E6B55"/><rect x="52" y="34" width="8" height="4" fill="#9CD3EE"/><rect x="60" y="34" width="100" height="4" fill="#5E6B55"/><rect x="160" y="34" width="4" height="4" fill="#111"/><rect x="28" y="38" width="4" height="4" fill="#111"/><rect x="32" y="38" width="4" height="4" fill="#5E6B55"/><rect x="36" y="38" width="12" height="4" fill="#9CD3EE"/><rect x="48" y="38" width="4" height="4" fill="#5E6B55"/><rect x="52" y="38" width="8" height="4" fill="#9CD3EE"/><rect x="60" y="38" width="12" height="4" fill="#5E6B55"/><rect x="72" y="38" width="8" height="4" fill="#3F4A3A"/><rect x="80" y="38" width="8" height="4" fill="#5E6B55"/><rect x="88" y="38" width="8" height="4" fill="#3F4A3A"/><rect x="96" y="38" width="8" height="4" fill="#5E6B55"/><rect x="104" y="38" width="8" height="4" fill="#3F4A3A"/><rect x="112" y="38" width="8" height="4" fill="#5E6B55"/><rect x="120" y="38" width="8" height="4" fill="#3F4A3A"/><rect x="128" y="38" width="32" height="4" fill="#5E6B55"/><rect x="160" y="38" width="4" height="4" fill="#111"/><rect x="28" y="42" width="4" height="4" fill="#111"/><rect x="32" y="42" width="40" height="4" fill="#5E6B55"/><rect x="72" y="42" width="8" height="4" fill="#3F4A3A"/><rect x="80" y="42" width="8" height="4" fill="#5E6B55"/><rect x="88" y="42" width="8" height="4" fill="#3F4A3A"/><rect x="96" y="42" width="8" height="4" fill="#5E6B55"/><rect x="104" y="42" width="8" height="4" fill="#3F4A3A"/><rect x="112" y="42" width="8" height="4" fill="#5E6B55"/><rect x="120" y="42" width="8" height="4" fill="#3F4A3A"/><rect x="128" y="42" width="36" height="4" fill="#5E6B55"/><rect x="164" y="42" width="4" height="4" fill="#111"/><rect x="28" y="46" width="4" height="4" fill="#111"/><rect x="32" y="46" width="132" height="4" fill="#5E6B55"/><rect x="164" y="46" width="4" height="4" fill="#111"/><rect x="32" y="50" width="4" height="4" fill="#111"/><rect x="36" y="50" width="124" height="4" fill="#3F4A3A"/><rect x="160" y="50" width="4" height="4" fill="#111"/><rect x="36" y="54" width="124" height="4" fill="#111"/><rect x="40" y="58" width="4" height="4" fill="#111"/><rect x="52" y="58" width="4" height="4" fill="#111"/><rect x="112" y="58" width="4" height="4" fill="#111"/><rect x="124" y="58" width="4" height="4" fill="#111"/><rect x="36" y="62" width="24" height="4" fill="#111"/><rect x="108" y="62" width="24" height="4" fill="#111"/>
+    </g>
+    <line x1="94" y1="58" x2="94" y2="162" stroke="#111" stroke-width="2"/><rect x="89" y="162" width="10" height="7" fill="#111"/>
+    <g class="flag"><rect x="92" y="90" width="96" height="32.0" fill="#EF3340"/><rect x="92" y="122.0" width="96" height="32.0" fill="#fff"/><circle cx="112.00" cy="106.00" r="11.78" fill="#fff"/><circle cx="116.00" cy="106.00" r="11.78" fill="#EF3340"/><polygon points="120.67,95.22 121.34,97.30 123.52,97.30 121.76,98.58 122.43,100.65 120.67,99.37 118.90,100.65 119.58,98.58 117.81,97.30 119.99,97.30" fill="#fff"/><polygon points="128.06,100.60 128.74,102.67 130.92,102.67 129.15,103.95 129.83,106.02 128.06,104.74 126.30,106.02 126.97,103.95 125.21,102.67 127.39,102.67" fill="#fff"/><polygon points="125.24,109.29 125.91,111.37 128.09,111.37 126.33,112.65 127.00,114.72 125.24,113.44 123.47,114.72 124.15,112.65 122.39,111.37 124.56,111.37" fill="#fff"/><polygon points="116.10,109.29 116.77,111.37 118.95,111.37 117.18,112.65 117.86,114.72 116.10,113.44 114.33,114.72 115.01,112.65 113.24,111.37 115.42,111.37" fill="#fff"/><polygon points="113.27,100.60 113.94,102.67 116.12,102.67 114.36,103.95 115.03,106.02 113.27,104.74 111.51,106.02 112.18,103.95 110.42,102.67 112.60,102.67" fill="#fff"/><rect x="92" y="90" width="96" height="64" fill="none" stroke="#d9d1c7" stroke-width=".8"/></g>
+  </g>
+</svg>
+   </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>What Listify is</h2>
+      <p class="sub">A short, opinionated guide to the local brands that make Singapore fun to shop. No endless directories, just the good stuff.</p>
+      <div class="grid">
+        <div class="card"><span class="num">1</span><h3>Curated, not crowded</h3><p>Short lists of shops we'd send a friend to, by neighbourhood, by style and by occasion.</p></div>
+        <div class="card"><span class="num">2</span><h3>Homegrown first</h3><p>Singapore labels, makers and independent stores. Fashion, accessories, beauty, home and more.</p></div>
+        <div class="card"><span class="num">3</span><h3>Free to suggest</h3><p>Any local business can send us its details. We look at every one and feature the ones that fit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works for shops</h2>
+      <p class="sub">It takes two minutes, and costs nothing.</p>
+      <div class="grid">
+        <div class="card"><span class="num">1</span><h3>Send your details</h3><p>Fill in the short form below with your shop name, a link and a line about what you do.</p></div>
+        <div class="card"><span class="num">2</span><h3>We take a look</h3><p>We check out your shop, your products and your story. We'll reach out if we need anything.</p></div>
+        <div class="card"><span class="num">3</span><h3>Get featured</h3><p>Shops that fit our lists get picked for upcoming posts on @listifysg and on this site.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="wrap">
+      <h2>We're picking our first shops</h2>
+      <p class="sub">Listify is just getting started. Send us your details and you could be in one of our first lists on @listifysg. It's free.</p>
+      <div class="price">
+        <div><strong>Free</strong><span>to send your details</span></div>
+        <div><strong>Homegrown</strong><span>Singapore labels and stores</span></div>
+      </div>
+      <a class="btn light" href="#join">Send my details</a>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap form-wrap">
+      <div class="side">
+        <h2>Add your business</h2>
+        <p>Tell us about your shop. We read every submission, and we'll get in touch by email if it's a fit.</p>
+        <ul>
+          <li>Homegrown Singapore brands and stores</li>
+          <li>Online-only shops are welcome</li>
+          <li>Free to submit, no obligation</li>
+        </ul>
+      </div>
+
+      <div>
+        <form id="signup" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="business_name">Business name *</label>
+              <input id="business_name" name="business_name" required maxlength="120" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="contact_name">Your name *</label>
+              <input id="contact_name" name="contact_name" required maxlength="120" autocomplete="name">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" required maxlength="160" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="category">Category *</label>
+              <select id="category" name="category" required>
+                <option value="">Choose one</option>
+                <option>Fashion &amp; apparel</option>
+                <option>Accessories &amp; jewellery</option>
+                <option>Beauty &amp; wellness</option>
+                <option>Home &amp; living</option>
+                <option>Kids</option>
+                <option>Gifts &amp; stationery</option>
+                <option>Café or concept store</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="link">Instagram or website *</label>
+            <input id="link" name="link" required maxlength="200" placeholder="@yourshop or https://yourshop.sg">
+          </div>
+          <div class="field">
+            <label for="description">Tell us about your business *</label>
+            <textarea id="description" name="description" required maxlength="600" placeholder="What you make or sell, where to find you, what makes you different."></textarea>
+            <p class="hint">A few lines is plenty.</p>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website_confirm">Leave this empty</label>
+            <input id="website_confirm" name="website_confirm" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn" type="submit" id="submitBtn">Send my details</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="thanks card" id="thanks">
+          <h3>Thanks, we've got it.</h3>
+          <p>We'll take a look at your shop and get back to you by email. In the meantime, say hi on <a href="https://www.instagram.com/listifysg/" target="_blank" rel="noopener">@listifysg</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr">2026</span> Listify · Singapore</span>
+    <span><a href="https://www.instagram.com/listifysg/" target="_blank" rel="noopener">@listifysg</a> · listify.com.sg</span>
+  </div>
+</footer>
+
+<script>
+  // Paste your Google Apps Script web app URL here (ends in /exec).
+  var FORM_ENDPOINT = "";
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var form = document.getElementById('signup');
+  var statusEl = document.getElementById('status');
+  var btn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    statusEl.className = 'status';
+    statusEl.textContent = '';
+
+    var firstBad = null;
+    form.querySelectorAll('[required]').forEach(function (el) {
+      if (!el.checkValidity() && !firstBad) firstBad = el;
+    });
+    if (firstBad) {
+      statusEl.className = 'status err';
+      statusEl.textContent = 'Please fill in every field marked * (and check your email address).';
+      firstBad.focus();
+      return;
+    }
+
+    if (!FORM_ENDPOINT) {
+      statusEl.className = 'status err';
+      statusEl.textContent = 'The form isn\'t connected yet. Please message us on Instagram @listifysg for now.';
+      return;
+    }
+
+    var data = new URLSearchParams(new FormData(form));
+    data.append('page', location.href);
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
+      .then(function () {
+        form.style.display = 'none';
+        document.getElementById('thanks').style.display = 'block';
+      })
+      .catch(function () {
+        statusEl.className = 'status err';
+        statusEl.textContent = 'Something went wrong. Please try again, or message us on Instagram @listifysg.';
+        btn.disabled = false;
+        btn.textContent = 'Send my details';
+      });
+  });
+</script>
+</body>
+</html>
