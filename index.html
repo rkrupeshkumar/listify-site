@@ -87,6 +87,7 @@
   .side ul{list-style:none;margin-top:8px}
   .side li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
   .side li::before{content:"";flex:0 0 12px;height:12px;margin-top:7px;background:var(--red)}
+  @media (max-width:560px){.navlink{display:none}}
   /* footer */
   footer{border-top:2px solid var(--ink);padding:32px 0;font-size:15px}
   .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -98,7 +99,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Listify home"><img src="favicon.svg" alt=""><span>LISTIFY<span class="tld">.com.sg</span></span></a>
-    <a class="btn" href="#join">Add your business</a>
+    <div style="display:flex;align-items:center;gap:20px"><a class="navlink" href="/guides/singapore-startup-grants-2026/" style="font-weight:700;text-decoration:none">Grants guide</a><a class="btn" href="#join">Add your business</a></div>
   </div>
 </header>
 
@@ -149,6 +150,16 @@
         <div class="card"><span class="num">1</span><h3>Send your details</h3><p>Fill in the short form below with your shop name, a link and a line about what you do.</p></div>
         <div class="card"><span class="num">2</span><h3>We take a look</h3><p>We check out your shop, your products and your story. We'll reach out if we need anything.</p></div>
         <div class="card"><span class="num">3</span><h3>Get featured</h3><p>Shops that fit our lists get picked for upcoming posts on @listifysg and on this site.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides">
+    <div class="wrap">
+      <h2>Guides for Singapore businesses</h2>
+      <p class="sub">Plain-English help for homegrown shops and small startups, checked against official sources.</p>
+      <div class="grid">
+        <a class="card" href="/guides/singapore-startup-grants-2026/" style="text-decoration:none"><span class="num">&rarr;</span><h3>Singapore startup grants 2026</h3><p>Every grant, tax break and credit a small business can use now that EDG, PSG and MRA are EDGE, plus the catches.</p></a>
       </div>
     </div>
   </section>
