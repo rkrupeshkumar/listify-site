@@ -87,23 +87,57 @@
   .side ul{list-style:none;margin-top:8px}
   .side li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
   .side li::before{content:"";flex:0 0 12px;height:12px;margin-top:7px;background:var(--red)}
-  @media (max-width:560px){.navlink{display:none}}
   /* footer */
   footer{border-top:2px solid var(--ink);padding:32px 0;font-size:15px}
   .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .foot a{font-weight:700;text-decoration:none}
+  /* site menu */
+  .skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;font-weight:700;z-index:30;text-decoration:none}
+  .skip:focus{top:12px}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .site-menu ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0}
+  .site-menu li{margin:0}
+  .site-menu a:not(.btn){font-weight:700;text-decoration:none;padding:6px 0}
+  .site-menu a:not(.btn):hover,.site-menu a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:6px}
+  .menu-btn{display:none;align-items:center;gap:10px;background:none;border:2px solid var(--ink);padding:9px 12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;min-height:44px}
+  .menu-icon,.menu-icon::before,.menu-icon::after{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:transform .2s}
+  .menu-icon::before,.menu-icon::after{content:"";position:absolute;left:0}
+  .menu-icon::before{top:-6px}.menu-icon::after{top:6px}
+  .menu-btn[aria-expanded="true"] .menu-icon{background:transparent}
+  .menu-btn[aria-expanded="true"] .menu-icon::before{transform:translateY(6px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] .menu-icon::after{transform:translateY(-6px) rotate(-45deg)}
+  @media (max-width:820px){
+    .menu-btn{display:inline-flex}
+    .site-menu{display:none;position:absolute;left:0;right:0;top:68px;background:var(--cream);border-bottom:2px solid var(--ink);box-shadow:0 8px 0 rgba(17,17,17,.06)}
+    .site-menu.open{display:block}
+    .site-menu ul{flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px}
+    .site-menu a:not(.btn){display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
+    .site-menu li:last-child{padding-top:16px}
+    .site-menu .btn{display:block;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){.menu-icon,.menu-icon::before,.menu-icon::after{transition:none}}
 </style>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Listify home"><img src="favicon.svg" alt=""><span>LISTIFY<span class="tld">.com.sg</span></span></a>
-    <div style="display:flex;align-items:center;gap:20px"><a class="navlink" href="/guides/singapore-startup-grants/" style="font-weight:700;text-decoration:none">Grants guide</a><a class="btn" href="#join">Add your business</a></div>
+    <a class="brand" href="/" aria-label="Listify home"><img src="/favicon.svg" alt=""><span>LISTIFY<span class="tld">.com.sg</span></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
+    <nav id="site-menu" class="site-menu" aria-label="Main">
+      <ul>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/guides/singapore-startup-grants/">Grants guide</a></li>
+        <li><a href="/guides/">All guides</a></li>
+        <li><a class="btn" href="/#join">Add your business</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
   <div class="wrap hero">
    <div class="hero-text">
     <span class="tag">Hello, Singapore</span>
@@ -130,7 +164,7 @@
    </div>
   </div>
 
-  <section>
+  <section id="about">
     <div class="wrap">
       <h2>What Listify is</h2>
       <p class="sub">A short, opinionated guide to the local brands that make Singapore fun to shop. No endless directories, just the good stuff.</p>
@@ -142,7 +176,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="how">
     <div class="wrap">
       <h2>How it works for shops</h2>
       <p class="sub">It takes two minutes, and costs nothing.</p>
@@ -160,6 +194,8 @@
       <p class="sub">Plain-English help for homegrown shops and small startups, checked against official sources.</p>
       <div class="grid">
         <a class="card" href="/guides/singapore-startup-grants/" style="text-decoration:none"><span class="num">&rarr;</span><h3>Singapore startup grants 2026</h3><p>Every grant, tax break and credit a small business can use now that EDG, PSG and MRA are EDGE, plus the catches.</p></a>
+        <a class="card" href="/guides/which-singapore-grant-fits/" style="text-decoration:none"><span class="num">&rarr;</span><h3>Which grant fits your stage</h3><p>Just incorporated, hiring, going overseas or running a shop? Start with the scheme that matches you.</p></a>
+        <a class="card" href="/guides/" style="text-decoration:none"><span class="num">&rarr;</span><h3>All guides</h3><p>EDGE, Startup SG Founder, tax breaks, SkillsFuture credits, shop grants and the mistakes that get applications rejected.</p></a>
       </div>
     </div>
   </section>
@@ -308,6 +344,19 @@
         btn.textContent = 'Send my details';
       });
   });
+</script>
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),menu=document.getElementById('site-menu');
+  if(!btn||!menu)return;
+  function set(open,focusBtn){btn.setAttribute('aria-expanded',open?'true':'false');menu.classList.toggle('open',open);if(!open&&focusBtn)btn.focus();}
+  btn.addEventListener('click',function(){var o=btn.getAttribute('aria-expanded')!=='true';set(o);if(o){var f=menu.querySelector('a');if(f)f.focus();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true')set(false,true);});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('click',function(e){if(btn.getAttribute('aria-expanded')==='true'&&!menu.contains(e.target)&&!btn.contains(e.target))set(false);});
+  menu.addEventListener('focusout',function(e){if(window.matchMedia('(max-width:820px)').matches&&btn.getAttribute('aria-expanded')==='true'&&!menu.contains(e.relatedTarget)&&e.relatedTarget!==btn)set(false);});
+  var here=location.pathname;menu.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});
+})();
 </script>
 </body>
 </html>
